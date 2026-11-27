@@ -177,10 +177,38 @@ dialog.drawer{margin-right:0;margin-top:0;height:100dvh;max-height:100dvh;border
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 20px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* ===== Tema de temporada: Navidad (se activa con html.navidad) ===== */
+.xbar,.nieve,.guirnalda{display:none}
+html:not(.navidad) .solo-navidad{display:none}
+html.navidad .sin-navidad{display:none}
+html.navidad .xbar{display:block;background:#173528;color:#F3E6CC;font-size:.92rem;text-align:center;padding:8px 16px;border-bottom:1px solid #C9A063}
+.xbar b{color:#E3C07C;font-family:var(--script);font-size:1.25rem;font-weight:600;margin-right:6px}
+.xbar a{color:#E3C07C;font-weight:800;margin-left:6px;white-space:nowrap}
+.xbar svg{width:14px;height:14px;vertical-align:-1px;fill:#E3C07C;margin:0 6px}
+html.navidad .guirnalda{display:block;position:absolute;left:0;right:0;bottom:-19px;height:20px;pointer-events:none;overflow:hidden}
+.guirnalda::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-bottom:2px solid rgba(201,160,99,.55);border-radius:0 0 50% 50%/0 0 100% 100%;background-size:70px 7px}
+.guirnalda i{position:absolute;top:4px;width:8px;height:11px;border-radius:50% 50% 45% 45%;background:var(--b);box-shadow:0 0 8px 2px var(--b);animation:titila 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes titila{0%,100%{opacity:1}50%{opacity:.35}}
+html.navidad .hero{position:relative;background:radial-gradient(ellipse at 80% 20%,rgba(23,53,40,.10),transparent 60%)}
+html.navidad .nieve{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nieve i{position:absolute;top:-12px;left:var(--x);width:var(--t);height:var(--t);background:#C9A063;opacity:.75;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:cae var(--v) linear infinite;animation-delay:var(--d)}
+@keyframes cae{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(720px) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){.nieve i{animation:none;top:var(--y)}.guirnalda i{animation:none}}
+html.navidad .hero .wrap{position:relative}
+html.navidad .plate .disc{background:radial-gradient(circle,var(--blush) 0 64%,transparent 64.4%),repeating-conic-gradient(from 3deg,#173528 0 5deg,#2D5B40 5deg 10deg,#1F4532 10deg 15deg);box-shadow:inset 0 0 0 2px var(--gold),0 14px 34px rgba(23,53,40,.25)}
+.bayas{display:none}
+html.navidad .bayas{display:block;position:absolute;inset:0;pointer-events:none}
+.bayas i{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E06060,#8E2A2A 70%);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.bayas i.o{background:radial-gradient(circle at 35% 35%,#F3DDA5,#C9A063 70%)}
+html.navidad .plate .sticker{box-shadow:0 0 0 3px var(--gold),0 0 0 7px #173528}
+html.navidad .chalk{border-color:#173528;box-shadow:inset 0 0 0 2px var(--gold)}
+html.navidad footer{border-top-color:#C9A063}
 </style>
 </head>
 <body>
 
+<div class="xbar" role="note"><b>Felices fiestas</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4H23l-6.8 5 2.6 8.4L12 17.8 5.2 22.8l2.6-8.4L1 9.4h8.4z"/></svg>Ya tomamos pedidos para Navidad y Año Nuevo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4H23l-6.8 5 2.6 8.4L12 17.8 5.2 22.8l2.6-8.4L1 9.4h8.4z"/></svg><a href="#catalogo">Encargá el tuyo</a></div>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><img src="img/logo.png" alt="">Zarilu</a>
@@ -191,20 +219,23 @@ dialog.drawer{margin-right:0;margin-top:0;height:100dvh;max-height:100dvh;border
       <button class="cartbtn" id="openCart" aria-label="Ver mi pedido">Mi pedido <span class="n" id="count">0</span></button>
     </nav>
   </div>
+  <div class="guirnalda" aria-hidden="true"><i style="left:18px;--b:#E3C07C;--d:0.00s"></i><i style="left:88px;--b:#C0392B;--d:0.45s"></i><i style="left:158px;--b:#2E8B57;--d:0.90s"></i><i style="left:228px;--b:#E3C07C;--d:1.35s"></i><i style="left:298px;--b:#C0392B;--d:1.80s"></i><i style="left:368px;--b:#2E8B57;--d:0.00s"></i><i style="left:438px;--b:#E3C07C;--d:0.45s"></i><i style="left:508px;--b:#C0392B;--d:0.90s"></i><i style="left:578px;--b:#2E8B57;--d:1.35s"></i><i style="left:648px;--b:#E3C07C;--d:1.80s"></i><i style="left:718px;--b:#C0392B;--d:0.00s"></i><i style="left:788px;--b:#2E8B57;--d:0.45s"></i><i style="left:858px;--b:#E3C07C;--d:0.90s"></i><i style="left:928px;--b:#C0392B;--d:1.35s"></i><i style="left:998px;--b:#2E8B57;--d:1.80s"></i><i style="left:1068px;--b:#E3C07C;--d:0.00s"></i><i style="left:1138px;--b:#C0392B;--d:0.45s"></i><i style="left:1208px;--b:#2E8B57;--d:0.90s"></i><i style="left:1278px;--b:#E3C07C;--d:1.35s"></i><i style="left:1348px;--b:#C0392B;--d:1.80s"></i><i style="left:1418px;--b:#2E8B57;--d:0.00s"></i><i style="left:1488px;--b:#E3C07C;--d:0.45s"></i><i style="left:1558px;--b:#C0392B;--d:0.90s"></i><i style="left:1628px;--b:#2E8B57;--d:1.35s"></i><i style="left:1698px;--b:#E3C07C;--d:1.80s"></i><i style="left:1768px;--b:#C0392B;--d:0.00s"></i><i style="left:1838px;--b:#2E8B57;--d:0.45s"></i><i style="left:1908px;--b:#E3C07C;--d:0.90s"></i><i style="left:1978px;--b:#C0392B;--d:1.35s"></i><i style="left:2048px;--b:#2E8B57;--d:1.80s"></i><i style="left:2118px;--b:#E3C07C;--d:0.00s"></i><i style="left:2188px;--b:#C0392B;--d:0.45s"></i><i style="left:2258px;--b:#2E8B57;--d:0.90s"></i><i style="left:2328px;--b:#E3C07C;--d:1.35s"></i><i style="left:2398px;--b:#C0392B;--d:1.80s"></i><i style="left:2468px;--b:#2E8B57;--d:0.00s"></i><i style="left:2538px;--b:#E3C07C;--d:0.45s"></i></div>
 </header>
 
 <main id="top">
   <div class="hero">
+    <div class="nieve" aria-hidden="true"><i style="--x:42%;--t:9px;--v:12.2s;--d:-0.8s;--y:73%"></i><i style="--x:13%;--t:11px;--v:13.7s;--d:-14.6s;--y:32%"></i><i style="--x:5%;--t:7px;--v:12.5s;--d:-1.1s;--y:16%"></i><i style="--x:71%;--t:13px;--v:9.5s;--d:-9.0s;--y:33%"></i><i style="--x:81%;--t:7px;--v:13.6s;--d:-6.3s;--y:33%"></i><i style="--x:6%;--t:9px;--v:11.3s;--d:-2.3s;--y:20%"></i><i style="--x:74%;--t:11px;--v:13.5s;--d:-10.9s;--y:18%"></i><i style="--x:75%;--t:9px;--v:12.0s;--d:-8.8s;--y:13%"></i><i style="--x:73%;--t:7px;--v:14.0s;--d:-7.9s;--y:73%"></i><i style="--x:55%;--t:11px;--v:12.7s;--d:-14.8s;--y:51%"></i><i style="--x:39%;--t:9px;--v:15.4s;--d:-11.2s;--y:36%"></i><i style="--x:11%;--t:11px;--v:13.2s;--d:-14.0s;--y:62%"></i><i style="--x:37%;--t:7px;--v:9.9s;--d:-6.7s;--y:48%"></i><i style="--x:20%;--t:13px;--v:12.4s;--d:-15.4s;--y:14%"></i><i style="--x:98%;--t:11px;--v:11.7s;--d:-5.6s;--y:68%"></i><i style="--x:75%;--t:13px;--v:9.6s;--d:-1.5s;--y:39%"></i><i style="--x:61%;--t:7px;--v:9.5s;--d:-11.2s;--y:87%"></i><i style="--x:74%;--t:13px;--v:11.3s;--d:-6.2s;--y:90%"></i><i style="--x:45%;--t:7px;--v:16.5s;--d:-5.7s;--y:83%"></i><i style="--x:15%;--t:13px;--v:9.5s;--d:-12.3s;--y:21%"></i><i style="--x:95%;--t:9px;--v:12.2s;--d:-14.7s;--y:68%"></i><i style="--x:11%;--t:9px;--v:12.6s;--d:-8.8s;--y:22%"></i><i style="--x:56%;--t:11px;--v:14.7s;--d:-15.8s;--y:53%"></i><i style="--x:30%;--t:9px;--v:9.7s;--d:-2.4s;--y:89%"></i><i style="--x:30%;--t:7px;--v:12.9s;--d:-9.4s;--y:38%"></i><i style="--x:37%;--t:7px;--v:10.2s;--d:-8.6s;--y:83%"></i></div>
     <div class="wrap">
       <div>
-        <h1 class="wordmark">Zarilu<span>pastelería artesanal por encargo</span></h1>
-        <p class="lead">Tortas, tartas y dulces hechos a mano para tus cumpleaños, festejos y antojos de todos los días.</p>
+        <h1 class="wordmark">Zarilu<span class="sin-navidad">pastelería artesanal por encargo</span><span class="solo-navidad">Navidad dulce, hecha a mano</span></h1>
+        <p class="lead sin-navidad">Tortas, tartas y dulces hechos a mano para tus cumpleaños, festejos y antojos de todos los días.</p><p class="lead solo-navidad">Tortas, postres y cajas dulces para la mesa de Navidad, los regalos y los brindis de fin de año. Encargalos con tiempo.</p>
         <a class="cta" href="#catalogo">Ver productos</a><a class="cta ghost" href="#como">Cómo encargar</a>
       </div>
       <div class="plate" aria-hidden="true">
         <div class="disc"></div>
         <div class="ph" style="--c1:#E6D4BC;--c2:#3A2218"><img id="heroImg" alt=""></div>
-        <div class="sticker">Hecho con amor ♥</div>
+        <div class="bayas"><i class="" style="left:6%;top:30%"></i><i class="" style="left:9%;top:27%"></i><i class="o" style="left:8%;top:33%"></i><i class="" style="left:84%;top:12%"></i><i class="" style="left:87%;top:15%"></i><i class="o" style="left:83%;top:17%"></i><i class="" style="left:4%;top:62%"></i><i class="" style="left:7%;top:66%"></i><i class="o" style="left:90%;top:58%"></i><i class="" style="left:93%;top:62%"></i><i class="" style="left:89%;top:64%"></i><i class="o" style="left:46%;top:-1%"></i><i class="" style="left:50%;top:0.5%"></i></div>
+        <div class="sticker"><span class="sin-navidad">Hecho con amor ♥</span><span class="solo-navidad">Felices fiestas ♥</span></div>
       </div>
     </div>
   </div>
@@ -220,7 +251,7 @@ dialog.drawer{margin-right:0;margin-top:0;height:100dvh;max-height:100dvh;border
     </div>
   </section>
 
-  <div class="wrap"><div class="chalk"><p>La vida también se endulza<br>con pequeños placeres</p><small>♥ Zarilu</small></div></div>
+  <div class="wrap"><div class="chalk"><p class="sin-navidad">La vida también se endulza<br>con pequeños placeres</p><p class="solo-navidad">Que esta Navidad<br>tenga sabor a casa</p><small>♥ Zarilu</small></div></div>
 
   <section id="como">
     <div class="wrap">
@@ -311,6 +342,8 @@ const galeria = p => { const g = GALERIAS[p.id]; if (!g) return ''; const fs = g
   return `<div class="opt"><span>${esc(g.titulo)}</span><div class="gal">${fs.map(([k, alt]) => `<img src="${FOTOS[k]}" alt="${esc(alt)}" loading="lazy">`).join('')}</div><p class="note">Deslizá para ver más. Cada torta se diseña a pedido.</p></div>`; };
 const priceTxt = p => p.precio ? `${p.desde ? '<small>desde</small> ' : ''}${money(p.precio)}${p.unidad ? ` <small>/ ${p.unidad}</small>` : ''}` : 'Precio a consultar';
 
+function aplicarTema(t){ document.documentElement.classList.toggle('navidad', t === 'navidad'); }
+aplicarTema(typeof TEMA === 'string' ? TEMA : '');
 $('#waFooter').href = `https://wa.me/${WHATSAPP}`;
 $('#heroImg').src = FOTOS.chocotorta;
 if (ACTUALIZADO) $('#actualizado').textContent = `Precios actualizados al ${ACTUALIZADO}. Te confirmamos el precio final al responder tu pedido.`;
@@ -336,6 +369,7 @@ fetch(PRODUCTOS_URL + '?t=' + Date.now(), { cache: 'no-store' })
     if (!d || !Array.isArray(d.productos) || !d.productos.length) return;
     PRODUCTOS = d.productos;
     ACTUALIZADO = d.actualizado || ACTUALIZADO;
+    if ('tema' in d) aplicarTema(d.tema);
     cats = ['Todo', ...new Set(PRODUCTOS.map(p => p.cat))];
     if (!cats.includes(cat)) cat = 'Todo';
     if (ACTUALIZADO) $('#actualizado').textContent = `Precios actualizados al ${ACTUALIZADO}. Te confirmamos el precio final al responder tu pedido.`;
